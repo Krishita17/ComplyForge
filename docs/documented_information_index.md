@@ -22,8 +22,8 @@ included — this is the index an audit lead maintains.
 | D-08 | Risk assessment results (risk register) | 8.2 | Security Lead | ✅ |
 | D-09 | Risk treatment plan & results (POA&M) | 8.3 | Security Lead | 🟡 |
 | D-10 | Monitoring & measurement results | 9.1 | Security Lead | 🟡 |
-| D-11 | Internal audit programme & results | 9.2 | Security Lead | 🔴 |
-| D-12 | Management review results | 9.3 | CTO / Security Lead | 🟡 |
+| D-11 | Internal audit programme & results | 9.2 | Security Lead | ✅ |
+| D-12 | Management review results | 9.3 | CTO / Security Lead | ✅ |
 | D-13 | Nonconformities & corrective actions | 10.2 | Security Lead | ✅ |
 
 ## Supporting operational documents (Annex A driven)
@@ -51,8 +51,21 @@ included — this is the index an audit lead maintains.
 
 ## Gaps to close before Stage 1
 
-- **D-11 Internal audit programme (🔴)** — mandatory; blocks certification.
+- ✅ **D-11 Internal audit programme** and ✅ **D-12 Management review** — now established
+  (see the [audit pack](../audit/)).
 - **D-28 Secure Coding Standard (🔴)** and **D-35 Evidence Handling (🔴)** — supporting
   documents tied to open Annex A gaps (A.8.28, A.5.28).
-- Finalize drafts **D-06, D-09, D-10, D-12** (objectives, treatment plan, measurement,
-  management review) to complete the mandatory set.
+- Finalize drafts **D-06, D-09, D-10** (objectives, treatment plan, measurement plan) to
+  complete the mandatory set.
+
+## Authored sample documents in this repository
+
+The apex and key supporting documents are written out in full as samples:
+[Information Security Policy](../policies/information_security_policy.md) ·
+[Access Control Policy](../policies/access_control_policy.md) ·
+[Risk Management Policy](../policies/risk_management_policy.md) ·
+[Incident Response Plan](../policies/incident_response_plan.md) ·
+[Internal Audit Plan](../audit/internal_audit_plan.md) ·
+[Internal Audit Report](../audit/internal_audit_report.md) ·
+[Management Review](../audit/management_review.md) ·
+[SSP section](../ssp/sample_ssp_section.md).

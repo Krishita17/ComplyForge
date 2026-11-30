@@ -59,21 +59,28 @@ workbook, charts, and report.)*
 | 📈 **POA&M** | [`reports/poam.xlsx`](reports/poam.xlsx) | Plan of Action & Milestones — all 32 weaknesses tracked to closure (NIST/FedRAMP style). |
 | 📋 **Evidence Collection Tracker** | [`evidence_tracker.xlsx`](evidence_tracker.xlsx) | 87 evidence items mapped to controls, owners, and collection/submission status — the audit-lead coordination artifact. |
 | 📄 **Sample SSP Section** | [`ssp/sample_ssp_section.md`](ssp/sample_ssp_section.md) | System characterization, authorization boundary, and full control-implementation narratives (NIST 800-18 / FedRAMP style). |
+| 📚 **ISMS Policy Pack** | [`policies/`](policies/) | Four auditor-ready policies authored in full: Information Security, Access Control, Risk Management, Incident Response. |
+| 🔎 **Internal Audit Pack** | [`audit/`](audit/) | Audit programme, checklist, internal audit report, and management-review minutes (Clauses 9.2 / 9.3). |
 | 📊 **Audit Readiness Report** | [`reports/audit_readiness_report.md`](reports/audit_readiness_report.md) | Executive-facing posture, top gaps by risk, and a remediation roadmap. |
+| 📉 **Security Metrics Report** | [`reports/security_metrics_report.md`](reports/security_metrics_report.md) | Clause 9.1 measurement — objective trends against targets with a scorecard. |
 | ✅ **ISMS Clauses 4–10 Conformance** | [`docs/isms_clauses_conformance.md`](docs/isms_clauses_conformance.md) | The management-system requirements auditors check *beyond* Annex A. |
 | 🗂️ **Documented-Information Index** | [`docs/documented_information_index.md`](docs/documented_information_index.md) | The ISO document register (mandatory + supporting documents, owners, status). |
 | 🏗️ **System Profile** | [`data/system_profile.md`](data/system_profile.md) | The fictional SaaS: architecture & data-flow diagrams, data sensitivity, shared-responsibility split. |
 | 🧭 **Methodology** | [`docs/methodology.md`](docs/methodology.md) | Framework versions, scope, rating scales, scoring math, applicability decisions. |
 | 🔗 **Machine-readable exports** | [`data/`](data/) | `controls_export.csv`, `crosswalk.csv`, `risk_register.csv`, `assessment_summary.json`. |
 
-### 🖥️ Interactive dashboard
+### 🖥️ Interactive dashboard & live site
 
 An interactive, filterable compliance dashboard ([`dashboard/index.html`](dashboard/index.html))
 renders the whole assessment as a single scannable page — KPI tiles, per-family scores,
 status mix, gap severity, a searchable/sortable 93-control register (click a gapped row
 for the finding and remediation), and the 5×5 risk matrix. Light/dark themed, zero
-dependencies, generated from the same source of truth. Open it locally, or publish it as
-a shareable page.
+dependencies, generated from the same source of truth.
+
+> **🌐 Live site:** a GitHub Pages workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml))
+> publishes a portfolio landing page ([`site/index.html`](site/index.html)) and the live
+> dashboard to **https://krishita17.github.io/ComplyForge/** (enable once under
+> *Settings → Pages → Source: GitHub Actions*).
 
 ## The figures
 
@@ -123,10 +130,16 @@ ComplyForge/
 ├── evidence_tracker.xlsx              ← evidence coordination (2 tabs)
 ├── dashboard/
 │   └── index.html                     ← interactive compliance dashboard
+├── site/
+│   └── index.html                     ← GitHub Pages landing page
+├── policies/                          ← authored ISMS policies (×4)
+├── audit/                             ← internal audit pack + management review
+├── tests/                             ← pytest integrity suite
 ├── ssp/
 │   └── sample_ssp_section.md          ← System Security Plan section
 ├── reports/
 │   ├── audit_readiness_report.md      ← executive report
+│   ├── security_metrics_report.md     ← Clause 9.1 metrics
 │   └── poam.xlsx                      ← Plan of Action & Milestones
 ├── data/
 │   ├── system_profile.md              ← fictional SaaS + architecture diagrams
@@ -160,9 +173,12 @@ this on every push.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
+pytest -q                      # 326 integrity tests (run from repo root)
+
 cd build
 python compute_stats.py        # print the headline numbers
 python build_figures.py        # -> figures/*.png  (7 charts)
+python build_metrics.py        # -> figures/08_security_metrics.png
 python build_workbook.py       # -> control_assessment_workbook.xlsx
 python build_tracker.py        # -> evidence_tracker.xlsx
 python build_risk_register.py  # -> risk_register.xlsx

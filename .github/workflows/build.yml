@@ -28,21 +28,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Validate dataset integrity
-        working-directory: build
-        run: |
-          python - <<'PY'
-          from controls_data import CONTROLS
-          from risk_data import RISKS
-          assert len(CONTROLS) == 93, f"expected 93 controls, got {len(CONTROLS)}"
-          assert len({c['id'] for c in CONTROLS}) == 93, "duplicate control IDs"
-          assert len({r['id'] for r in RISKS}) == len(RISKS), "duplicate risk IDs"
-          valid_ids = {c['id'] for c in CONTROLS}
-          for r in RISKS:
-              for cid in r['controls']:
-                  assert cid in valid_ids, f"{r['id']} links unknown control {cid}"
-          print("Dataset integrity OK:", len(CONTROLS), "controls,", len(RISKS), "risks")
-          PY
+      - name: Run test suite
+        run: pytest -q
 
       - name: Print assessment statistics
         working-directory: build
@@ -52,10 +39,12 @@ jobs:
         working-directory: build
         run: |
           python build_figures.py
+          python build_metrics.py
           python build_workbook.py
           python build_tracker.py
           python build_risk_register.py
           python build_poam.py
+          python build_dashboard.py
           python export_data.py
 
       - name: Confirm outputs exist

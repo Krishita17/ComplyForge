@@ -2,3 +2,5 @@
 # Python 3.10+ recommended
 openpyxl>=3.1
 matplotlib>=3.7
+# dev / CI
+pytest>=7.4

@@ -8,9 +8,10 @@ cannot be certified even with strong technical controls.
 **Legend:** ✅ Conformant · 🟡 Partial · 🔴 Nonconformant
 **Scope:** Sightline SaaS ISMS · **Assessment:** Q3 2026 (synthetic, fictional company)
 
-**Clause-level summary:** 23 of 34 line items conformant (68%), 10 partial, 1
-nonconformant — consistent with the Annex A posture (strong foundations, gaps in
-continuity testing, internal audit, and review cadence).
+**Clause-level summary:** 25 of 34 line items conformant (74%), 9 partial, 0
+nonconformant — the internal audit programme (9.2) and first management review (9.3) have
+now been established, resolving the earlier nonconformity. Remaining gaps are in
+continuity testing, measurement, and review cadence.
 
 ---
 
@@ -66,27 +67,27 @@ continuity testing, internal audit, and review cadence).
 
 | # | Requirement | Status | Evidence / Note |
 |---|---|---|---|
-| 9.1 | Monitoring, measurement, analysis and evaluation | 🟡 | Automated control monitoring (Vanta) + security metrics; formal measurement plan maturing. |
-| 9.2 | Internal audit | 🔴 | No internal audit programme executed yet; this readiness assessment is the precursor (A.5.35). **Nonconformity — scheduled.** |
-| 9.3 | Management review | 🟡 | Steering committee meets; formal ISO-aligned management review (with required inputs/outputs) not yet run. |
+| 9.1 | Monitoring, measurement, analysis and evaluation | 🟡 | Automated control monitoring + [security metrics report](../reports/security_metrics_report.md); formal measurement plan maturing. |
+| 9.2 | Internal audit | ✅ | [Internal audit programme](../audit/internal_audit_plan.md) established; first audit [IA-2026-01](../audit/internal_audit_report.md) completed (0 major, 7 minor findings). |
+| 9.3 | Management review | ✅ | First ISO-aligned [management review](../audit/management_review.md) held 2026-11-27 with all required inputs and documented decisions. |
 
 ## Clause 10 — Improvement
 
 | # | Requirement | Status | Evidence / Note |
 |---|---|---|---|
-| 10.1 | Continual improvement | 🟡 | Improvement backlog exists; not yet driven by a formal review/audit cycle. |
+| 10.1 | Continual improvement | 🟡 | Improvement backlog now driven by the first audit and management review; cycle maturing. |
 | 10.2 | Nonconformity and corrective action | ✅ | Corrective-action process via POA&M ([`reports/poam.xlsx`](../reports/poam.xlsx)); incident postmortems (A.5.27). |
 
 ---
 
 ## Priority clause actions before certification
 
-1. **9.2 Internal audit (Nonconformity):** charter and run a first internal audit of the
-   ISMS before Stage 1 — this is mandatory for certification.
-2. **9.3 Management review:** hold a formal management review covering the required
-   inputs (audit results, risk status, objectives, improvement) and record outputs.
+1. ~~**9.2 Internal audit:** charter and run a first internal audit.~~ **Done** — programme
+   established and [IA-2026-01](../audit/internal_audit_report.md) completed.
+2. ~~**9.3 Management review:** hold a formal management review.~~ **Done** —
+   [MR-2026-02](../audit/management_review.md) held 2026-11-27.
 3. **6.1.3 / 8.3 Risk treatment:** close Wave 1 (Critical/High) treatments per the POA&M.
 4. **6.2 Objectives:** finalize measurable objectives and the measurement plan (9.1).
 
-These four items, plus the Annex A Wave 1 remediations, are the critical path to a
-defensible Stage 2 audit in March 2027.
+With the Clause 9 nonconformity resolved, items 3–4 plus the Annex A Wave 1 remediations
+are the remaining critical path to a defensible Stage 2 audit in March 2027.

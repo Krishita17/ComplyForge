@@ -1,0 +1,49 @@
+name: Deploy GitHub Pages
+
+# Publishes the portfolio landing page + the interactive dashboard to GitHub Pages.
+# Site = site/index.html (landing) + dashboard/ (the app) + figures/ (charts).
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'site/**'
+      - 'dashboard/**'
+      - 'figures/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/index.html
+          cp -r dashboard _site/dashboard
+          cp -r figures _site/figures
+          # friendly 404 -> landing
+          cp site/index.html _site/404.html
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
